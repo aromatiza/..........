@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>❤️ I LOVE YOU CHAIMAE ❤️</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+:root{
+--purple:#7B2CBF;
+--purple2:#5A189A;
+--pink:#FF4F87;
+--red:#8B0000;
+--gold:#FFD700;
+}
+
+body{
+overflow:hidden;
+height:100vh;
+background:
+radial-gradient(circle at top,#8d3cff 0%,#3d1264 35%,#14001f 100%);
+position:relative;
+color:white;
+}
+
+/* =======================
+BACKGROUND
+======================= */
+
+.bg{
+position:fixed;
+inset:0;
+overflow:hidden;
+z-index:1;
+}
+
+.gradient{
+position:absolute;
+width:200%;
+height:200%;
+background:
+radial-gradient(circle,#8d3cff55 0%,transparent 40%),
+radial-gradient(circle,#ff4f8755 0%,transparent 30%),
+radial-gradient(circle,#ffd70022 0%,transparent 25%);
+animation:rotateBg 25s linear infinite;
+}
+
+@keyframes rotateBg{
+from{transform:rotate(0deg);}
+to{transform:rotate(360deg);}
+}
+
+.fog{
+position:absolute;
+width:120%;
+height:120%;
+background:
+radial-gradient(circle,
+rgba(255,255,255,.05),
+transparent 70%);
+filter:blur(60px);
+animation:fogMove 20s ease-in-out infinite;
+}
+
+@keyframes fogMove{
+50%{
+transform:translate(60px,-40px);
+}
+}
+
+/* =======================
+CENTER SCREEN
+======================= */
+
+.center{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+text-align:center;
+z-index:10;
+}
+
+.mainTitle{
+font-size:4rem;
+font-weight:800;
+line-height:1.2;
+text-shadow:
+0 0 20px #fff,
+0 0 40px var(--pink),
+0 0 80px var(--purple);
+animation:floatTitle 4s ease-in-out infinite;
+}
+
+@keyframes floatTitle{
+50%{
+transform:translateY(-15px);
+}
+}
+
+.btnLove{
+margin-top:40px;
+padding:20px 55px;
+font-size:1.3rem;
+border:none;
+cursor:pointer;
+color:white;
+border-radius:60px;
+backdrop-filter:blur(15px);
+background:rgba(255,255,255,.12);
+border:2px solid rgba(255,255,255,.2);
+box-shadow:
+0 0 25px #7B2CBF,
+0 0 60px #7B2CBF;
+position:relative;
+overflow:hidden;
+transition:.4s;
+animation:buttonFloat 3s ease-in-out infinite;
+}
+
+.btnLove:hover{
+transform:scale(1.08);
+box-shadow:
+0 0 30px #ff4f87,
+0 0 90px #7B2CBF;
+}
+
+@keyframes buttonFloat{
+50%{
+transform:translateY(-10px);
+}
+}
+
+.btnLove::before{
+content:'';
+position:absolute;
+top:0;
+left:-120%;
+width:50%;
+height:100%;
+background:
+linear-gradient(
+90deg,
+transparent,
+rgba(255,255,255,.7),
+transparent
+);
+transform:skewX(-30deg);
+animation:shine 3s infinite;
+}
+
+@keyframes shine{
+100%{
+left:160%;
+}
+}
+
+/* =======================
+POPUP
+======================= */
+
+.popup{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) scale(.8);
+padding:25px 50px;
+border-radius:25px;
+backdrop-filter:blur(20px);
+background:rgba(255,255,255,.08);
+border:2px solid rgba(255,255,255,.2);
+box-shadow:
+0 0 25px #7B2CBF,
+0 0 60px #7B2CBF;
+font-size:1.4rem;
+font-weight:600;
+opacity:0;
+pointer-events:none;
+z-index:999;
+transition:.6s;
+}
+
+.popup.show{
+opacity:1;
+transform:translate(-50%,-50%) scale(1);
+}
+
+/* =======================
+PARTICLES
+======================= */
+
+.particle,
+.heart,
+.petal,
+.rose,
+.butterfly,
+.sparkle{
+position:absolute;
+pointer-events:none;
+user-select:none;
+}
+
+.heart{
+font-size:25px;
+animation:heartFloat linear infinite;
+opacity:.8;
+}
+
+@keyframes heartFloat{
+from{
+transform:translateY(100vh);
+}
+to{
+transform:translateY(-120vh);
+}
+}
+
+.sparkle{
+font-size:18px;
+animation:twinkle 3s infinite;
+}
+
+@keyframes twinkle{
+50%{
+opacity:.2;
+transform:scale(.5);
+}
+}
+
+.petal{
+font-size:24px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+from{
+transform:translateY(-100px) rotate(0deg);
+}
+to{
+transform:translateY(120vh) rotate(720deg);
+}
+}
+
+.rose{
+font-size:55px;
+animation:roseFloat 10s ease-in-out infinite;
+}
+
+@keyframes roseFloat{
+50%{
+transform:translateY(-25px) rotate(5deg);
+}
+}
+
+.butterfly{
+font-size:28px;
+animation:butterflyFly 8s ease-in-out infinite;
+}
+
+@keyframes butterflyFly{
+50%{
+transform:
+translate(50px,-40px)
+rotate(10deg);
+}
+}
+
+/* =======================
+DARK OVERLAY
+======================= */
+
+.overlay{
+position:fixed;
+inset:0;
+background:black;
+opacity:0;
+pointer-events:none;
+z-index:100;
+transition:3s;
+}
+
+.overlay.active{
+opacity:.8;
+}
+
+/* =======================
+LETTER
+======================= */
+
+.letterWrapper{
+position:fixed;
+inset:0;
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:200;
+visibility:hidden;
+opacity:0;
+transition:2s;
+}
+
+.letterWrapper.show{
+visibility:visible;
+opacity:1;
+}
+
+.letter{
+width:min(900px,90%);
+padding:60px;
+border-radius:15px;
+
+background:
+linear-gradient(
+135deg,
+#f8e7b0,
+#fff0c6,
+#f5d98a
+);
+
+color:#222;
+
+box-shadow:
+0 0 60px rgba(255,215,0,.7),
+0 0 150px rgba(255,255,255,.4);
+
+transform:
+perspective(1200px)
+rotateX(-90deg);
+
+animation:unfold 3s forwards;
+
+position:relative;
+overflow:hidden;
+}
+
+@keyframes unfold{
+to{
+transform:
+perspective(1200px)
+rotateX(0deg);
+}
+}
+
+.letter::before{
+content:'';
+position:absolute;
+inset:0;
+background:
+repeating-linear-gradient(
+45deg,
+transparent,
+transparent 6px,
+rgba(0,0,0,.02) 7px
+);
+}
+
+.titleLove{
+text-align:center;
+font-size:3.4rem;
+font-weight:800;
+margin-bottom:30px;
+color:#d1005d;
+
+animation:heartbeat 1.5s infinite;
+
+text-shadow:
+0 0 15px #ff4f87,
+0 0 35px #ffd700;
+}
+
+@keyframes heartbeat{
+50%{
+transform:scale(1.08);
+}
+}
+
+.letter p{
+font-size:1.3rem;
+line-height:2;
+text-align:center;
+font-weight:500;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg">
+  <div class="gradient"></div>
+  <div class="fog"></div>
+</div>
+
+<div class="center">
+  <div class="mainTitle">❤️ Une Surprise Pour Toi ❤️</div>
+  <button class="btnLove" onclick="handleClick()">Clique ici ❤️</button>
+</div>
+
+<div class="popup" id="popup"></div>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="letterWrapper" id="letterWrapper">
+  <div class="letter">
+    <div class="titleLove">❤️ I LOVE YOU CHAIMAE ❤️</div>
+
+    <p>
+      Depuis que tu es entrée dans ma vie, tout est devenu plus beau.<br>
+      Ton sourire illumine mes journées, ta voix apaise mon cœur et ta présence rend chaque instant magique.<br><br>
+
+      Tu es mon bonheur, mon inspiration et mon plus beau cadeau.<br><br>
+
+      Je t'aime aujourd'hui, demain et pour toujours. ❤️
+    </p>
+  </div>
+</div>
+
+<script>
+
+let clicks = 0;
+
+function showPopup(text){
+  const popup = document.getElementById("popup");
+  popup.innerHTML = text;
+  popup.classList.add("show");
+
+  setTimeout(()=>{
+    popup.classList.remove("show");
+  }, 2000);
+}
+
+function handleClick(){
+  clicks++;
+
+  if(clicks === 1){
+    showPopup("💜 Oops... essaie encore 😘");
+  }
+  else if(clicks === 2){
+    showPopup("💕 Toujours pas... encore une fois ❤️");
+  }
+  else if(clicks === 3){
+    showPopup("🌹 Presque... continue mon amour 🌹");
+  }
+  else if(clicks === 4){
+    showPopup("💖 Dernière tentative 💖");
+  }
+  else if(clicks >= 5){
+    startMagic();
+  }
+}
+
+function startMagic(){
+
+  document.getElementById("overlay").classList.add("active");
+
+  for(let i=0;i<40;i++){
+    createHeart();
+    createSparkle();
+    createPetal();
+    createButterfly();
+  }
+
+  setTimeout(()=>{
+    document.getElementById("letterWrapper").classList.add("show");
+  }, 2500);
+}
+
+/* =======================
+PARTICLES SYSTEM
+======================= */
+
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (20 + Math.random()*30) + "px";
+  heart.style.animationDuration = (5 + Math.random()*5) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(), 10000);
+}
+
+function createSparkle(){
+  const s = document.createElement("div");
+  s.className = "sparkle";
+  s.innerHTML = "✨";
+
+  s.style.left = Math.random()*100 + "vw";
+  s.style.top = Math.random()*100 + "vh";
+
+  document.body.appendChild(s);
+
+  setTimeout(()=>s.remove(), 4000);
+}
+
+function createPetal(){
+  const p = document.createElement("div");
+  p.className = "petal";
+  p.innerHTML = "🌸";
+
+  p.style.left = Math.random()*100 + "vw";
+  p.style.animationDuration = (4 + Math.random()*6) + "s";
+
+  document.body.appendChild(p);
+
+  setTimeout(()=>p.remove(), 10000);
+}
+
+function createButterfly(){
+  const b = document.createElement("div");
+  b.className = "butterfly";
+  b.innerHTML = "🦋";
+
+  b.style.left = Math.random()*100 + "vw";
+  b.style.top = Math.random()*100 + "vh";
+
+  document.body.appendChild(b);
+
+  setTimeout(()=>b.remove(), 8000);
+}
+
+/* continuous ambience */
+setInterval(createHeart, 800);
+setInterval(createSparkle, 1200);
+setInterval(createPetal, 700);
+setInterval(createButterfly, 2000);
+
+</script>
+
+</body>
+</html>
